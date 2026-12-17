@@ -106,8 +106,8 @@ export default function AboutPage() {
         className="border-t border-slate-200 bg-white py-14 sm:py-20 lg:py-24 text-ink"
         id="company-introduction"
       >
-        <Container className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-6">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
+          <Reveal className="flex flex-col justify-center lg:col-span-6">
             <p className="eyebrow mb-3 sm:mb-4 text-cobalt">Company Introduction</p>
             <h2 className="display-type text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
               20+ Years of Dedication &amp; Excellence
@@ -128,7 +128,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <Reveal className="relative lg:col-span-6" delay={0.1}>
+          <Reveal className="relative h-full lg:col-span-6" delay={0.1}>
             <CompanyImageSlider />
           </Reveal>
         </Container>

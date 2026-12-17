@@ -143,7 +143,7 @@ export function HeroSection() {
                 zIndex: isCurrent ? 2 : 1,
               }}
               transition={{
-                x: { duration: 0.75, ease: [0.25, 1, 0.5, 1] as const },
+                x: { duration: 1.1, ease: [0.16, 1, 0.3, 1] as const },
               }}
             >
               <Image

@@ -167,22 +167,22 @@ export function ServicesOverview() {
                       </ul>
                     </div>
 
-                    <Link
-                      className="group/more mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-cobalt/20 bg-white/85 px-4 py-2.5 text-sm font-bold text-cobalt shadow-[0_8px_20px_rgba(21,94,239,0.09)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white group-hover:bg-white group-hover:shadow-[0_12px_30px_rgba(3,11,24,0.25)] hover:scale-[1.04] hover:bg-cyan-50 active:scale-[0.98]"
-                      href={`/sister-concerns/${service.slug}`}
-                    >
-                      More Details
-                      <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-500 motion-safe:group-hover/more:translate-x-1" />
-                    </Link>
                   </div>
 
-                  <div className="premium-service-card__footer relative z-10 mt-6 border-t border-slate-200/90 pt-4 transition-[transform,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-white/15 group-focus-within:border-white/15 sm:mt-8 sm:pt-5">
+                  <div className="premium-service-card__footer relative z-10 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/90 pt-4 transition-[transform,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-white/15 group-focus-within:border-white/15 sm:mt-8 sm:pt-5">
                     <Link
-                      className="group/link inline-flex w-full items-center justify-center gap-2 rounded-full border border-cobalt/20 bg-blue-50/90 px-4 py-2.5 text-sm font-bold text-cobalt shadow-[0_6px_18px_rgba(21,94,239,0.08)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white/25 group-hover:bg-white/10 group-hover:text-white hover:border-white hover:bg-white hover:text-cobalt hover:shadow-[0_12px_28px_rgba(3,11,24,0.28)] active:scale-[0.98] sm:w-auto sm:text-sm"
+                      className="group/link inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-cobalt/20 bg-blue-50/90 px-3 py-2 text-xs font-bold text-cobalt shadow-[0_6px_18px_rgba(21,94,239,0.08)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white/25 group-hover:bg-white/10 group-hover:text-white hover:border-white hover:bg-white hover:text-cobalt hover:shadow-[0_12px_28px_rgba(3,11,24,0.28)] active:scale-[0.98] sm:text-xs"
                       href="/contact#quotation-form"
                     >
                       Inquire about this company
                       <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 motion-safe:group-hover/link:rotate-45" />
+                    </Link>
+                    <Link
+                      className="group/more ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cobalt/20 bg-white/85 px-3 py-2 text-xs font-bold text-cobalt shadow-[0_8px_20px_rgba(21,94,239,0.09)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white group-hover:bg-white group-hover:shadow-[0_12px_30px_rgba(3,11,24,0.25)] hover:scale-[1.04] hover:bg-cyan-50 active:scale-[0.98]"
+                      href={`/sister-concerns/${service.slug}`}
+                    >
+                      More Details
+                      <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-500 motion-safe:group-hover/more:translate-x-1" />
                     </Link>
                   </div>
                 </article>

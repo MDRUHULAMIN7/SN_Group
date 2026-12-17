@@ -41,7 +41,7 @@ export function CompanyImageSlider() {
     <div
       aria-label="S.N Group photos"
       aria-roledescription="carousel"
-      className="group relative aspect-4/3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.11)] sm:aspect-16/11 lg:aspect-auto lg:min-h-128"
+      className="group relative h-full aspect-4/3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.11)] sm:aspect-16/11 lg:aspect-auto"
       role="group"
     >
       {companyImages.map((image, index) => (
