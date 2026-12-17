@@ -65,6 +65,7 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 const AUTOPLAY_INTERVAL = 3500;
+const FIRST_SLIDE_DELAY = 1200;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -98,8 +99,16 @@ export function HeroSection() {
   useEffect(() => {
     if (isPaused) return;
 
-    const timer = window.setInterval(nextSlide, AUTOPLAY_INTERVAL);
-    return () => window.clearInterval(timer);
+    let interval: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      nextSlide();
+      interval = window.setInterval(nextSlide, AUTOPLAY_INTERVAL);
+    }, FIRST_SLIDE_DELAY);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (interval !== undefined) window.clearInterval(interval);
+    };
   }, [isPaused, nextSlide]);
 
   return (
@@ -111,8 +120,6 @@ export function HeroSection() {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
       }}
       onFocusCapture={() => setIsPaused(true)}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Slide Background Images with Smooth Right-to-Left Slide-Over Transition */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-slate-900">
