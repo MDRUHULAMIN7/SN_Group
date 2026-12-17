@@ -73,16 +73,16 @@ export function GalleryGrid({ items }: { items: readonly GalleryItem[] }) {
       </div>
 
       {/* Gallery Grid */}
-      <div className="grid grid-flow-dense auto-rows-[15rem] gap-4 sm:grid-cols-2 sm:auto-rows-[19rem] lg:grid-cols-12 lg:auto-rows-[16rem]">
+      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {filteredItems.map((item, index) => (
           <m.button
             animate={{ opacity: 1, scale: 1 }}
             aria-label={`Open image: ${item.caption}`}
             className={cn(
-              "group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-left shadow-[0_12px_36px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-[0_16px_44px_rgba(21,94,239,0.18)] hover:border-cobalt/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
-              item.aspect === "wide" && "sm:col-span-2 lg:col-span-8 lg:row-span-2",
-              item.aspect === "portrait" && "lg:col-span-4 lg:row-span-2",
-              item.aspect === "landscape" && "lg:col-span-4 lg:row-span-1",
+              "group relative mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-left shadow-[0_12px_36px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-[0_16px_44px_rgba(21,94,239,0.18)] hover:border-cobalt/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
+              item.aspect === "wide" && "aspect-[5/4]",
+              item.aspect === "portrait" && "aspect-[4/5]",
+              item.aspect === "landscape" && "aspect-[4/3]",
             )}
             initial={{ opacity: 0, scale: 0.96 }}
             key={item.id}
