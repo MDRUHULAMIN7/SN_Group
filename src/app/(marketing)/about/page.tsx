@@ -15,6 +15,7 @@ import { MissionVisionCards } from "@/components/sections/about/mission-vision-c
 import { CompanyJourneyTimeline } from "@/components/sections/about/company-journey-timeline";
 import { ContractorProgressionTimeline } from "@/components/sections/about/contractor-progression-timeline";
 import { ClientLogoSlider } from "@/components/sections/about/client-logo-slider";
+import { CompanyImageSlider } from "@/components/sections/about/company-image-slider";
 import { ButtonLink } from "@/components/ui/button";
 import { projects } from "@/data/projects";
 import { clients } from "@/data/clients";
@@ -128,20 +129,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal className="relative lg:col-span-6" delay={0.1}>
-            <div className="group relative aspect-4/3 sm:aspect-5/4 overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.11)] transition-all duration-500 hover:border-cobalt/40 hover:shadow-[0_28px_70px_rgba(21,94,239,0.18)]">
-              <Image
-                alt="S.N Group leadership and military engineering delegation at site inspection"
-                className="object-cover object-[center_30%] transition-transform duration-700 ease-out group-hover:scale-105"
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                src="/images/about/site-inspection-delegation.jpg"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent" />
-            </div>
-            <span className="absolute -bottom-4 -left-4 hidden sm:block rounded-xl border border-cobalt/25 bg-white p-5 text-xs font-bold uppercase tracking-[0.14em] text-cobalt shadow-lg backdrop-blur-md transition-all duration-300 hover:bg-cobalt hover:text-white">
-              Dhaka · Bangladesh
-            </span>
+            <CompanyImageSlider />
           </Reveal>
         </Container>
       </section>

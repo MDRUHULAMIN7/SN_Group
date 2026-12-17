@@ -24,12 +24,12 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </span>
         </div>
-        <div className="grid gap-5 border-b border-slate-200 py-6 sm:grid-cols-[1fr_auto]">
-          <div>
+        <div className="grid gap-3 border-b border-slate-200 py-6">
+          <div className="w-full">
             <p className="mb-3 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-cobalt">{project.category} · {project.status}</p>
-            <h3 className="display-type text-3xl leading-none sm:text-4xl">{project.title}</h3>
+            <h3 className="display-type text-2xl leading-tight sm:text-3xl">{project.title}</h3>
           </div>
-          <div className="text-left text-xs leading-6 text-ink/50 sm:text-right">
+          <div className="flex justify-between gap-4 text-xs leading-6 text-ink/50">
             <p>{project.location}</p>
             <p>{project.year}</p>
           </div>

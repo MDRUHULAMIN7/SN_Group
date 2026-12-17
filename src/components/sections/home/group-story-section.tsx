@@ -1,7 +1,6 @@
-import Image from "next/image";
-import { ArrowDownRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
+import { CompanyImageSlider } from "@/components/sections/about/company-image-slider";
 
 const facts = [
   { value: "20+", label: "Years of construction & business experience" },
@@ -45,25 +44,7 @@ export function GroupStorySection() {
           </Reveal>
 
           <Reveal className="relative h-full" delay={0.12}>
-            <div className="group relative aspect-4/3 h-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.11)] sm:aspect-16/11 lg:aspect-auto lg:min-h-128 transition-all duration-500 hover:border-cobalt/40 hover:shadow-[0_28px_70px_rgba(21,94,239,0.18)]">
-              <Image
-                alt="S.N Group engineering site inspection and defense infrastructure development"
-                className="object-cover object-[center_30%] transition-transform duration-700 ease-out group-hover:scale-105"
-                fill
-                priority
-                sizes="(min-width: 1024px) 47vw, 100vw"
-                src="/images/site-inspection-team.jpg"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-white/98 via-white/28 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-white/96 to-white/86 p-4 sm:p-5 lg:p-6 xl:p-7 text-ink backdrop-blur-md transition-colors duration-300 group-hover:from-white group-hover:to-blue-50/90">
-                <div className="flex w-full items-center gap-3 sm:gap-4 lg:gap-5">
-                  <ArrowDownRight aria-hidden="true" className="size-6 sm:size-7 lg:size-8 text-cobalt shrink-0 transition-transform duration-400 group-hover:translate-x-1 group-hover:translate-y-0.5" />
-                  <p className="display-type w-full flex-1 text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-[1.7rem] font-extrabold leading-snug tracking-tight text-ink">
-                    Built on integrity, quality, reliability, and long-term relationships.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <CompanyImageSlider />
           </Reveal>
         </div>
 

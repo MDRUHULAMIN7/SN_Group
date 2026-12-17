@@ -73,7 +73,7 @@ export function GalleryGrid({ items }: { items: readonly GalleryItem[] }) {
       </div>
 
       {/* Gallery Grid */}
-      <div className="grid auto-rows-[15rem] gap-4 sm:grid-cols-2 sm:auto-rows-[19rem] lg:grid-cols-12 lg:auto-rows-[16rem]">
+      <div className="grid grid-flow-dense auto-rows-[15rem] gap-4 sm:grid-cols-2 sm:auto-rows-[19rem] lg:grid-cols-12 lg:auto-rows-[16rem]">
         {filteredItems.map((item, index) => (
           <m.button
             animate={{ opacity: 1, scale: 1 }}

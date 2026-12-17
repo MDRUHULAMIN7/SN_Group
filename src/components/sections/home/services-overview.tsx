@@ -13,8 +13,6 @@ const serviceCategories = [
     icon: DraftingCompass,
     tag: "20+ Years Experience",
     slug: "sn-engineering-construction",
-    description:
-      "Delivering government, defense, institutional, and infrastructure projects with disciplined control of safety, quality, specifications, and schedules.",
     highlights: [
       "Government & institutional construction projects",
       "Army, Navy & defense infrastructure works",
@@ -28,8 +26,6 @@ const serviceCategories = [
     icon: ShipWheel,
     tag: "Global Trade Network",
     slug: "sn-import-export",
-    description:
-      "Connecting Bangladesh with trusted global suppliers and buyers across food commodities, industrial inputs, machinery, and export materials.",
     highlights: [
       "Agricultural commodities & food ingredients",
       "Industrial & commercial chemicals and raw materials",
@@ -43,8 +39,6 @@ const serviceCategories = [
     icon: Landmark,
     tag: "Prime Dhaka Locations",
     slug: "mehrish-holdings",
-    description:
-      "Creating residential and commercial properties in prime Dhaka locations through thoughtful planning, quality engineering, and enduring investment value.",
     highlights: [
       "Residential property development & premium apartments",
       "Commercial & multi-storey building development",
@@ -159,18 +153,6 @@ export function ServicesOverview() {
                       {service.company}
                     </h3>
 
-                    <p className="mt-3 text-base leading-relaxed text-ink/75 transition-colors duration-500 group-hover:text-white/80 group-focus-within:text-white/80 sm:mt-4 sm:text-base sm:leading-7">
-                      {service.description}
-                    </p>
-
-                    <Link
-                      className="group/more mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-cobalt/20 bg-white/85 px-4 py-2.5 text-sm font-bold text-cobalt shadow-[0_8px_20px_rgba(21,94,239,0.09)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white group-hover:bg-white group-hover:shadow-[0_12px_30px_rgba(3,11,24,0.25)] hover:scale-[1.04] hover:bg-cyan-50 active:scale-[0.98]"
-                      href={`/sister-concerns/${service.slug}`}
-                    >
-                      More Details
-                      <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-500 motion-safe:group-hover/more:translate-x-1" />
-                    </Link>
-
                     <div className="mt-5 border-t border-slate-200/90 pt-5 transition-colors duration-500 group-hover:border-white/15 group-focus-within:border-white/15 sm:mt-6 sm:pt-6">
                       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-ink/60 transition-colors duration-500 group-hover:text-white/60 group-focus-within:text-white/60 sm:text-xs">
                         Key Capabilities:
@@ -184,6 +166,14 @@ export function ServicesOverview() {
                         ))}
                       </ul>
                     </div>
+
+                    <Link
+                      className="group/more mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-cobalt/20 bg-white/85 px-4 py-2.5 text-sm font-bold text-cobalt shadow-[0_8px_20px_rgba(21,94,239,0.09)] backdrop-blur-sm transition-[transform,background-color,color,border-color,box-shadow] duration-500 group-hover:border-white group-hover:bg-white group-hover:shadow-[0_12px_30px_rgba(3,11,24,0.25)] hover:scale-[1.04] hover:bg-cyan-50 active:scale-[0.98]"
+                      href={`/sister-concerns/${service.slug}`}
+                    >
+                      More Details
+                      <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-500 motion-safe:group-hover/more:translate-x-1" />
+                    </Link>
                   </div>
 
                   <div className="premium-service-card__footer relative z-10 mt-6 border-t border-slate-200/90 pt-4 transition-[transform,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-white/15 group-focus-within:border-white/15 sm:mt-8 sm:pt-5">

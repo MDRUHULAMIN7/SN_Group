@@ -14,7 +14,6 @@ export interface HeroSlide {
   badgeIcon: typeof Building2;
   title: string;
   headline: string;
-  description: string;
   image: string;
   imagePosition?: string;
   href: string;
@@ -28,8 +27,6 @@ export const heroSlides: HeroSlide[] = [
     badgeIcon: ShieldCheck,
     title: "S.N Group",
     headline: "Building Trust. Delivering Excellence.",
-    description:
-      "A diversified Bangladeshi business group with more than 20 years of experience in construction and business operations, built on a foundation of integrity, quality, reliability, and long-term relationships.",
     image: "/images/hero-sn-group-brick-wall.jpg",
     href: "/about",
     linkLabel: "Discover S.N Group",
@@ -40,8 +37,6 @@ export const heroSlides: HeroSlide[] = [
     badgeIcon: Building2,
     title: "S.N Eng Construction BD Ltd.",
     headline: "1st Class Construction Company in Bangladesh",
-    description:
-      "Specializing in government, defense, institutional, and infrastructure projects with extensive experience working with Bangladesh Army, Bangladesh Navy, and premier institutions.",
     image: "/images/hero-modern-institutional-building-hd.jpg",
     imagePosition: "object-[center_40%]",
     href: "/sister-concerns/sn-engineering-construction",
@@ -53,8 +48,6 @@ export const heroSlides: HeroSlide[] = [
     badgeIcon: Globe,
     title: "S.N Import & Export BD Ltd.",
     headline: "Connecting Bangladesh with Global Markets.",
-    description:
-      "International trading arm sourcing agricultural commodities, food products, industrial chemicals, machinery, and equipment, while advancing export of Bangladeshi resources worldwide.",
     image: "/images/hero-cargo-ship-hd.webp",
     href: "/sister-concerns/sn-import-export",
     linkLabel: "Explore Global Trade",
@@ -65,28 +58,13 @@ export const heroSlides: HeroSlide[] = [
     badgeIcon: Sparkles,
     title: "Mehrish Holdings Ltd.",
     headline: "Creating Value Through Real Estate.",
-    description:
-      "Developing high-quality residential and commercial properties in prime and strategically selected locations across Dhaka including Dhanmondi, Gulshan, Banani, and Uttara.",
     image: "/images/hero-commercial-hd.webp",
     href: "/sister-concerns/mehrish-holdings",
     linkLabel: "Explore Real Estate",
   },
-  {
-    id: "sn-headquarters",
-    badge: "Corporate Headquarters",
-    badgeIcon: Building2,
-    title: "Corporate Headquarters",
-    headline: "Welcome to S.N. Group Headquarters",
-    description:
-      "Strategically located at Silver Tower, our corporate headquarters serves as the nerve center for our international trade network, engineering projects, and commercial enterprises.",
-    image: "/images/hero-headquarters-silver-tower.jpg",
-    imagePosition: "object-[center_35%]",
-    href: "https://drive.google.com/file/d/1LPf6z4_mytrZQqKnS3fSlhURC-aDiIjf/view?usp=drive_link",
-    linkLabel: "Discover S.N. Group",
-  },
 ];
 
-const AUTOPLAY_INTERVAL = 5500;
+const AUTOPLAY_INTERVAL = 3500;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -158,14 +136,14 @@ export function HeroSection() {
                 zIndex: isCurrent ? 2 : 1,
               }}
               transition={{
-                x: { duration: 1.1, ease: [0.25, 1, 0.5, 1] as const },
+                x: { duration: 0.75, ease: [0.25, 1, 0.5, 1] as const },
               }}
             >
               <Image
                 alt=""
                 className={cn("size-full object-cover saturate-[0.92]", slide.imagePosition || "object-center")}
                 fill
-                priority={index === 0}
+                preload={index === 0}
                 quality={90}
                 sizes="100vw"
                 src={slide.image}
@@ -176,12 +154,12 @@ export function HeroSection() {
       </div>
 
       {/* Fixed Gradient Overlays over Sliding Images to Ensure Rock-Solid Legibility & Zero White Flashing */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-white/98 via-white/94 via-50% to-white/40 sm:from-white/97 sm:via-white/88 sm:via-55% sm:to-white/20 lg:from-white/96 lg:via-white/82 lg:via-55% lg:to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-t from-white/60 via-transparent to-white/20 sm:from-white/40" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-white/85 via-white/65 via-45% to-white/10 sm:from-white/82 sm:via-white/58 sm:via-48% sm:to-transparent lg:from-white/78 lg:via-white/48 lg:via-46% lg:to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-t from-white/30 via-transparent to-white/10 sm:from-white/20" />
 
       {/* Content Container */}
       <Container className="relative z-10 flex flex-col justify-center py-2 sm:py-6">
-        <div className="grid max-w-3xl lg:max-w-4xl xl:max-w-5xl grid-cols-1 grid-rows-1">
+        <div className="-ml-2 grid max-w-3xl grid-cols-1 grid-rows-1 sm:-ml-4 lg:-ml-8 lg:max-w-4xl xl:max-w-5xl">
           {heroSlides.map((slide, index) => {
             const Icon = slide.badgeIcon;
             const isActive = activeIndex === index;
@@ -253,33 +231,6 @@ export function HeroSection() {
                   {slide.headline}
                 </m.p>
 
-                {/* Description with Staggered Rise - Bold with text shadow and texture */}
-                <m.p
-                  animate={{
-                    opacity: isActive ? 1 : 0,
-                    y: isActive ? 0 : 16,
-                  }}
-                  className="mt-2.5 sm:mt-4 lg:mt-5 max-w-2xl sm:max-w-3xl lg:max-w-4xl text-sm sm:text-base md:text-lg lg:text-xl xl:text-[1.35rem] font-bold leading-relaxed lg:leading-8 xl:leading-9 text-slate-950 sm:text-ink [text-shadow:0_1px_2px_rgba(255,255,255,1),0_2px_8px_rgba(255,255,255,0.95),0_0_18px_rgba(255,255,255,0.85)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] line-clamp-3 sm:line-clamp-none will-change-[transform,opacity]"
-                  initial={false}
-                  transition={{
-                    duration: 0.7,
-                    delay: isActive ? 0.90 : 0,
-                    ease: [0.22, 1, 0.36, 1] as const,
-                  }}
-                >
-                  {slide.description}{" "}
-                  <Link
-                    aria-label={`Learn more about ${slide.title}`}
-                    className="inline-flex items-center gap-0.5 font-extrabold text-cobalt hover:text-blue-700 underline underline-offset-4 decoration-cobalt/60 hover:decoration-cobalt transition-colors ml-1.5 [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
-                    href={slide.href}
-                    rel={slide.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    target={slide.href.startsWith("http") ? "_blank" : undefined}
-                  >
-                    More
-                    <ArrowUpRight aria-hidden="true" className="size-3 sm:size-3.5 lg:size-4 stroke-[2.5]" />
-                  </Link>
-                </m.p>
-
                 {/* CTA Buttons with Staggered Rise */}
                 <m.div
                   animate={{
@@ -290,7 +241,7 @@ export function HeroSection() {
                   initial={false}
                   transition={{
                     duration: 0.7,
-                    delay: isActive ? 1.00 : 0,
+                    delay: isActive ? 0.9 : 0,
                     ease: [0.22, 1, 0.36, 1] as const,
                   }}
                 >
